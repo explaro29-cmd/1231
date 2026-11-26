@@ -1,0 +1,311 @@
+<title>Maafi Nama</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: sunset-aurora background, ek single column. Lifafa kholo -> khat -> sorry ke alfaaz -> maafi ka sawal */
+:root{
+  --bg:#fff1e8;--fg:#3a1d2e;--muted:#7d5a6a;--accent:#d9436b;--accent-ink:#ffffff;
+  --panel:rgba(255,255,255,.72);--line:rgba(122,60,90,.18);
+  --b1:#ffc3a0;--b2:#ffa9c2;--b3:#ffe19a;
+  --env:#f2a9ba;--env2:#f8c6d2;--paper:#fffaf2;--paper-ink:#7a2a4c;
+  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --font-body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1b0e1d;--fg:#fbeaf0;--muted:#cba9ba;--accent:#ff7da1;--accent-ink:#2a0f1c;
+    --panel:rgba(52,27,54,.7);--line:rgba(255,200,225,.16);
+    --b1:#7a2f55;--b2:#8d3a63;--b3:#5b3a70;
+    --env:#8a4466;--env2:#a0567a;--paper:#fbe7ee;--paper-ink:#5a2440;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1b0e1d;--fg:#fbeaf0;--muted:#cba9ba;--accent:#ff7da1;--accent-ink:#2a0f1c;
+  --panel:rgba(52,27,54,.7);--line:rgba(255,200,225,.16);
+  --b1:#7a2f55;--b2:#8d3a63;--b3:#5b3a70;
+  --env:#8a4466;--env2:#a0567a;--paper:#fbe7ee;--paper-ink:#5a2440;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  background:var(--bg);color:var(--fg);margin:0;
+  font-family:var(--font-body);font-size:17px;line-height:1.65;
+  padding-block:28px 72px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  overflow-x:hidden;
+}
+/* background */
+.sky{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;animation:drift 22s ease-in-out infinite alternate}
+.blob.a{width:60vmax;height:60vmax;background:var(--b1);top:-20vmax;left:-15vmax}
+.blob.b{width:55vmax;height:55vmax;background:var(--b2);bottom:-22vmax;right:-14vmax;animation-delay:-8s}
+.blob.c{width:40vmax;height:40vmax;background:var(--b3);top:35%;left:40%;animation-delay:-14s;opacity:.55}
+@keyframes drift{to{transform:translate(6vmax,-4vmax) scale(1.12)}}
+.float{position:absolute;bottom:-40px;color:var(--accent);opacity:.35;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(30deg)}}
+.wrap{position:relative;z-index:1;max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+.who{display:flex;gap:10px;flex-wrap:wrap}
+.who label{flex:1 1 200px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.who input{
+  font:inherit;font-size:15px;color:var(--fg);background:var(--panel);
+  border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:0;width:100%;
+  backdrop-filter:blur(6px);
+}
+input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* hero */
+.hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:8px}
+.tag{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.hero h1{
+  font-family:var(--font-display);font-weight:600;margin:0;
+  font-size:clamp(3.6rem,17vw,7rem);line-height:.95;letter-spacing:-.025em;text-wrap:balance;
+}
+.hero h1 em{display:block;font-style:italic;color:var(--accent);font-size:.55em;letter-spacing:0;margin-top:.12em;overflow-wrap:anywhere}
+.lead{font-size:1.15rem;color:var(--muted);margin:0;max-width:30em;text-wrap:balance}
+/* envelope */
+.stage{display:flex;flex-direction:column;align-items:center;gap:16px}
+.env{
+  position:relative;width:min(320px,100%);height:210px;border:0;background:none;padding:0;cursor:pointer;
+  perspective:900px;margin-top:70px;font:inherit;color:inherit;
+}
+.env .back{position:absolute;inset:0;background:var(--env);border-radius:12px;box-shadow:0 18px 40px -16px rgba(120,30,70,.45)}
+.env .paper{
+  position:absolute;left:16px;right:16px;top:14px;bottom:14px;background:var(--paper);color:var(--paper-ink);
+  border-radius:8px;display:grid;place-items:center;text-align:center;
+  font-family:var(--font-display);font-size:1.35rem;line-height:1.3;
+  transition:transform .8s cubic-bezier(.2,.8,.2,1) .35s;z-index:1;
+}
+.env .paper small{display:block;font-family:var(--font-body);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.env .front{position:absolute;inset:0;background:var(--env2);border-radius:12px;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:2}
+.env .flap{
+  position:absolute;left:0;right:0;top:0;height:100%;background:var(--env);border-radius:12px;
+  clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:50% 0;z-index:3;
+  transition:transform .6s ease,z-index 0s .3s;
+}
+.env .seal{
+  position:absolute;left:50%;top:58%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;
+  background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:20px;z-index:4;
+  box-shadow:0 4px 10px rgba(0,0,0,.25);transition:opacity .3s;animation:beat 1.8s ease-in-out infinite;
+}
+@keyframes beat{50%{transform:scale(1.12)}}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .paper{transform:translateY(-78px)}
+.env.open .seal{opacity:0;animation:none}
+.hint{font-size:14px;color:var(--muted);margin:0}
+/* letter */
+.letter-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s ease}
+.letter-wrap.open{grid-template-rows:1fr}
+.letter-wrap>div{overflow:hidden;min-height:0}
+.letter{
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px 24px;
+  display:flex;flex-direction:column;gap:16px;backdrop-filter:blur(10px);
+  opacity:0;transform:translateY(14px);transition:opacity .8s .3s,transform .8s .3s;
+}
+.letter-wrap.open .letter{opacity:1;transform:none}
+.letter p{margin:0;max-width:60ch}
+.letter .big{font-family:var(--font-display);font-size:1.5rem;line-height:1.3;text-wrap:balance}
+.letter .sign{font-family:var(--font-display);font-style:italic;color:var(--accent);font-size:1.25rem}
+#reasonLine{display:none}
+#reasonLine.on{display:block}
+/* sorry words */
+.words{display:flex;flex-direction:column;gap:16px}
+.words h2,.ask h2{font-family:var(--font-display);font-size:1.6rem;line-height:1.25;margin:0;font-weight:600;text-wrap:balance;text-align:center}
+.band{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:28px;width:max-content;animation:slide 38s linear infinite}
+.band.rev .track{animation-direction:reverse;animation-duration:46s}
+.track span{font-family:var(--font-display);font-size:1.7rem;white-space:nowrap;color:var(--fg)}
+.track span:nth-child(3n){color:var(--accent)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.counter{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
+.counter .n{font-family:var(--font-display);font-size:3.2rem;line-height:1;font-variant-numeric:tabular-nums}
+.counter .lbl{font-size:13px;color:var(--muted);margin-bottom:6px}
+.btn{
+  font:inherit;font-weight:700;border:0;border-radius:999px;padding:13px 26px;cursor:pointer;
+  background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 24px -10px var(--accent);
+  transition:transform .12s;
+}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:var(--panel);color:var(--fg);border:1px solid var(--line);box-shadow:none;backdrop-filter:blur(6px)}
+.pop{position:absolute;bottom:60px;left:50%;font-family:var(--font-display);font-size:1.3rem;color:var(--accent);pointer-events:none;animation:pop 1.6s ease-out forwards;white-space:nowrap}
+@keyframes pop{from{transform:translate(-50%,0);opacity:1}to{transform:translate(-50%,-110px);opacity:0}}
+/* ask */
+.ask{
+  background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:32px 22px;
+  display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;min-height:230px;
+  backdrop-filter:blur(10px);position:relative;
+}
+.choices{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:center;min-height:54px;position:relative;width:100%}
+#no{transition:transform .18s ease}
+.answer{display:none;flex-direction:column;gap:10px;align-items:center}
+.answer .flower{font-size:3rem;line-height:1;color:var(--accent)}
+.answer p{margin:0;font-family:var(--font-display);font-size:1.6rem;line-height:1.3;text-wrap:balance}
+.answer small{color:var(--muted);font-size:15px}
+.ask.done .choices,.ask.done .q{display:none}
+.ask.done .answer{display:flex}
+.rain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.drop{position:absolute;bottom:-50px;color:var(--accent);animation:up linear forwards}
+@media (prefers-reduced-motion:reduce){
+  .blob,.float,.track,.seal{animation:none}
+  .drop,.pop{display:none}
+  .env .paper,.env .flap,.letter,.letter-wrap{transition:none}
+  #no{transition:none}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Nunito:wght@400;700&display=swap">
+
+<div class="sky" aria-hidden="true"><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div><div id="floats"></div></div>
+
+<div class="wrap">
+  <div class="who">
+    <label for="nm">Dost ka naam
+      <input id="nm" type="text" value="Dost" maxlength="30" autocomplete="off">
+    </label>
+    <label for="rs">Kis baat ka sorry (optional)
+      <input id="rs" type="text" placeholder="jaise: us din tumhari baat nahi suni" maxlength="90" autocomplete="off">
+    </label>
+  </div>
+
+  <header class="hero">
+    <span class="tag">Ek chhoti si maafi</span>
+    <h1>Sorry<em id="nameOut">Dost</em></h1>
+    <p class="lead">Bohat soch kar likha hai. Bas ek baar parh lo.</p>
+  </header>
+
+  <section class="stage">
+    <button class="env" id="env" type="button" aria-expanded="false" aria-controls="letterWrap" aria-label="Khat kholo">
+      <span class="back"></span>
+      <span class="paper"><span><small>Tumhare liye</small>&#9829;</span></span>
+      <span class="front"></span>
+      <span class="flap"></span>
+      <span class="seal">&#9829;</span>
+    </button>
+    <p class="hint" id="hint">Lifafay par tap karo</p>
+
+    <div class="letter-wrap" id="letterWrap"><div>
+      <article class="letter">
+        <p class="big">Mujhse ghalti hui, aur mujhe iska dil se afsos hai.</p>
+        <p id="reasonLine">Khaas taur par: <span id="reasonOut"></span>. Yeh mujhe nahi karna chahiye tha.</p>
+        <p>Mujhe pata hai ke meri baat se tumhein bura laga. Tumhein hurt karna mera maqsad kabhi nahi tha, lekin phir bhi hua, aur iski zimmedari meri hai.</p>
+        <p>Main bahanay nahi bana raha. Tumhari dosti mere liye bohat azeez hai aur main ek ghalti ki wajah se usay khona nahi chahta.</p>
+        <p>Agar tum mauqa do to main sabit karunga ke main behtar dost ban sakta hoon.</p>
+        <p class="sign">Tumhara dost</p>
+      </article>
+    </div></div>
+  </section>
+
+  <section class="words">
+    <h2>Duniya ki har zubaan mein sorry</h2>
+    <div class="band" aria-hidden="true"><div class="track" id="t1"></div></div>
+    <div class="band rev" aria-hidden="true"><div class="track" id="t2"></div></div>
+    <div class="counter" id="counter">
+      <span class="n" id="count">0</span>
+      <span class="lbl">sorry ab tak</span>
+      <button class="btn" id="more" type="button">Aik aur sorry</button>
+    </div>
+  </section>
+
+  <section class="ask" id="ask">
+    <h2 class="q">Kya tum mujhe maaf karoge?</h2>
+    <div class="choices" id="choices">
+      <button class="btn" id="yes" type="button">Haan, maaf kiya</button>
+      <button class="btn ghost" id="no" type="button">Nahi</button>
+    </div>
+    <div class="answer" id="answer" aria-live="polite">
+      <span class="flower" aria-hidden="true">&#10048;</span>
+      <p>Shukriya <span id="nameOut2">Dost</span>. Tum bohat bare dil walay ho.</p>
+      <small>Dosti phir se shuru.</small>
+    </div>
+  </section>
+</div>
+<div class="rain" id="rain" aria-hidden="true"></div>
+
+<script>
+(function(){
+  var words=["معاف کر دو","Sorry","آسف","माफ़ करना","ਮਾਫ਼ ਕਰਨਾ","Perdón","Désolé","Entschuldigung","Scusa","Özür dilerim","ببخشید","对不起","ごめんなさい","미안해","Прости","দুঃখিত","Maaf karo"];
+  function fill(id,off){
+    var el=document.getElementById(id),html='';
+    for(var k=0;k<2;k++){for(var i=0;i<words.length;i++){html+='<span>'+words[(i+off)%words.length]+'</span>';}}
+    el.innerHTML=html;
+  }
+  fill('t1',0);fill('t2',7);
+
+  // ambient hearts
+  var fl=document.getElementById('floats');
+  for(var i=0;i<14;i++){
+    var h=document.createElement('span');h.className='float';h.textContent='♥';
+    h.style.left=(Math.random()*100)+'%';
+    h.style.fontSize=(12+Math.random()*22)+'px';
+    h.style.animationDuration=(14+Math.random()*16)+'s';
+    h.style.animationDelay=(-Math.random()*20)+'s';
+    fl.appendChild(h);
+  }
+
+  // names
+  var nm=document.getElementById('nm'),rs=document.getElementById('rs');
+  var o1=document.getElementById('nameOut'),o2=document.getElementById('nameOut2');
+  var rl=document.getElementById('reasonLine'),ro=document.getElementById('reasonOut');
+  function upd(){
+    var v=(nm.value||'').trim()||'Dost';o1.textContent=v;o2.textContent=v;
+    var r=(rs.value||'').trim();ro.textContent=r;rl.className=r?'on':'';
+  }
+  try{
+    var a=localStorage.getItem('sorryName'),b=localStorage.getItem('sorryReason');
+    if(a)nm.value=a;if(b)rs.value=b;
+  }catch(e){}
+  upd();
+  function save(){upd();try{localStorage.setItem('sorryName',nm.value);localStorage.setItem('sorryReason',rs.value);}catch(e){}}
+  nm.addEventListener('input',save);rs.addEventListener('input',save);
+
+  // envelope
+  var env=document.getElementById('env'),lw=document.getElementById('letterWrap'),hint=document.getElementById('hint');
+  env.addEventListener('click',function(){
+    var open=!env.classList.contains('open');
+    env.classList.toggle('open',open);lw.classList.toggle('open',open);
+    env.setAttribute('aria-expanded',open?'true':'false');
+    hint.textContent=open?'Neeche parho':'Lifafay par tap karo';
+    if(open){setTimeout(function(){lw.scrollIntoView({behavior:'smooth',block:'center'});},500);}
+  });
+
+  // counter
+  var count=document.getElementById('count'),counter=document.getElementById('counter'),n=0;
+  document.getElementById('more').addEventListener('click',function(){
+    n++;count.textContent=n;
+    var p=document.createElement('span');p.className='pop';
+    p.textContent=words[Math.floor(Math.random()*words.length)];
+    p.style.marginLeft=((Math.random()*80)-40)+'px';
+    counter.appendChild(p);
+    setTimeout(function(){p.remove();},1700);
+  });
+
+  // ask
+  var no=document.getElementById('no'),box=document.getElementById('choices'),ask=document.getElementById('ask');
+  function dodge(){
+    var maxX=Math.max(0,box.clientWidth-no.offsetWidth-8);
+    var x=Math.random()*maxX-(no.offsetLeft-box.offsetLeft);
+    var y=(Math.random()*2-1)*80;
+    no.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';
+  }
+  no.addEventListener('mouseenter',dodge);
+  no.addEventListener('touchstart',function(e){e.preventDefault();dodge();},{passive:false});
+  no.addEventListener('click',function(e){e.preventDefault();dodge();});
+
+  var rain=document.getElementById('rain');
+  function shower(){
+    var chars=['♥','❀','♥','✦'];
+    for(var i=0;i<46;i++){(function(i){
+      setTimeout(function(){
+        var d=document.createElement('span');d.className='drop';
+        d.textContent=chars[i%chars.length];
+        d.style.left=Math.random()*100+'%';
+        d.style.fontSize=(16+Math.random()*30)+'px';
+        d.style.animationDuration=(3+Math.random()*3)+'s';
+        rain.appendChild(d);
+        setTimeout(function(){d.remove();},6500);
+      },i*80);
+    })(i);}
+  }
+  document.getElementById('yes').addEventListener('click',function(){
+    ask.classList.add('done');shower();
+  });
+})();
+</script>
